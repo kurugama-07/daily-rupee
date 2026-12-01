@@ -37,3 +37,4 @@ use the editor.
 - Theme (light/dark/system) is applied by a pre-paint inline script in `__root.tsx` plus `src/lib/theme.ts`; keep the storage key in sync between them — avoids a light flash on load.
 - Load the Netlify Vite plugin in `vite.config.ts` only behind the `NETLIFY` env check via dynamic import; importing it eagerly crashes the Lovable dev server.
 - The visual style (borders, shadows, palette) comes from the `--outline`/`--elev-*`/colour tokens in `src/styles.css` and the Card/Button base classes; restyle there, not per page — keeps every page consistent.
+- AppShell owns the initial branded loading screen; navigation uses the same logo asset and public icons are downsized copies — keeps opening and browser branding consistent without delaying later page navigation.

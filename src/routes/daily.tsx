@@ -22,6 +22,8 @@ export const Route = createFileRoute("/daily")({
       { name: "description", content: "See exactly what you spent each day, with daily totals and your highest and lowest days." },
       { property: "og:title", content: "Daily Breakdown — RupeeFlow Expense Tracker" },
       { property: "og:description", content: "See exactly what you spent each day, with daily totals and your highest and lowest days." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DailyPage,

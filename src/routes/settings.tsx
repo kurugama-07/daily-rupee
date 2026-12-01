@@ -35,6 +35,8 @@ export const Route = createFileRoute("/settings")({
       { name: "description", content: "Appearance, currency, budgets, categories, CSV export and data management." },
       { property: "og:title", content: "Settings — RupeeFlow Expense Tracker" },
       { property: "og:description", content: "Appearance, currency, budgets, categories, CSV export and data management." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SettingsPage,

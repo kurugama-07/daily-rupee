@@ -14,6 +14,7 @@ import { AppShell } from "@/components/expenses/AppShell";
 import { Toaster } from "@/components/ui/sonner";
 import { ExpenseProvider } from "@/lib/expenses/store";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import logoAsset from "@/assets/rupeeflow-logo.webp.asset.json";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -111,7 +112,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "preload", href: logoAsset.url, as: "image" },
     ],
   }),
   shellComponent: RootShell,

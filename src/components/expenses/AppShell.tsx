@@ -12,10 +12,10 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import logoAsset from "@/assets/rupeeflow-logo.webp.asset.json";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
 import { expensesInMonth, sumAmounts, weekRange, weeklyBudgetStatus } from "@/lib/expenses/calc";
 import { formatMoney } from "@/lib/expenses/format";
 import { useExpenses } from "@/lib/expenses/store";
@@ -39,15 +39,7 @@ const NAV: { to: NavPath; label: string; icon: LucideIcon }[] = [
 function Brand({ inverted }: { inverted?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <span
-        aria-hidden
-        className={cn(
-          "inline-flex size-9 items-center justify-center rounded-xl font-display text-sm font-bold",
-          inverted ? "bg-sidebar-primary text-sidebar-primary-foreground" : "bg-primary text-primary-foreground",
-        )}
-      >
-        Rs
-      </span>
+      <img src={logoAsset.url} alt="" width={40} height={40} className="size-10 shrink-0 rounded-lg" />
       <span className="leading-tight">
         <span className="block font-display text-xl font-bold tracking-tight">Rupee<span className={inverted ? "text-sidebar-primary" : "text-primary"}>Flow</span></span>
         <span className={cn("block text-[11px]", inverted ? "text-sidebar-foreground/60" : "text-muted-foreground")}>
@@ -198,29 +190,33 @@ function MobileBottomNav() {
   );
 }
 
-function PageSkeleton() {
+function AppOpeningScreen() {
   return (
-    <div className="space-y-6" aria-busy="true">
-      <Skeleton className="h-10 w-56 rounded-xl" />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-        {Array.from({ length: 5 }, (_, i) => (
-          <Skeleton key={i} className="h-28 rounded-2xl" />
-        ))}
+    <div role="status" aria-label="Loading RupeeFlow" aria-busy="true" className="flex min-h-dvh items-center justify-center bg-background px-6">
+      <div className="flex flex-col items-center">
+        <img src={logoAsset.url} alt="RupeeFlow logo" width={96} height={96} fetchPriority="high" className="size-24 rounded-2xl shadow-card" />
+        <p className="mt-5 font-display text-3xl font-bold text-foreground">Rupee<span className="text-primary">Flow</span></p>
+        <span aria-hidden="true" className="mt-6 size-5 animate-spin rounded-full border-2 border-primary/20 border-t-primary motion-reduce:animate-none" />
       </div>
-      <Skeleton className="h-72 rounded-2xl" />
     </div>
   );
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { hydrated } = useExpenses();
+  const [opening, setOpening] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOpening(false), 650);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!hydrated || opening) return <AppOpeningScreen />;
   return (
     <div className="min-h-screen bg-background">
       <DesktopSidebar />
       <MobileTopBar />
       <main className="lg:pl-72">
         <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-6 sm:px-6 lg:px-10 lg:pb-14 lg:pt-10">
-          {hydrated ? children : <PageSkeleton />}
+          {children}
         </div>
       </main>
       <MobileBottomNav />

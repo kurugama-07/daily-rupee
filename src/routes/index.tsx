@@ -50,6 +50,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Today, this week and this month's spending at a glance, with charts and recent expenses." },
       { property: "og:title", content: "Dashboard — RupeeFlow Expense Tracker" },
       { property: "og:description", content: "Today, this week and this month's spending at a glance, with charts and recent expenses." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DashboardPage,

@@ -33,6 +33,8 @@ export const Route = createFileRoute("/analytics")({
       { name: "description", content: "Monthly totals, category breakdowns, daily trends and month-to-month comparisons." },
       { property: "og:title", content: "Monthly Analytics — RupeeFlow Expense Tracker" },
       { property: "og:description", content: "Monthly totals, category breakdowns, daily trends and month-to-month comparisons." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AnalyticsPage,

@@ -16,6 +16,8 @@ export const Route = createFileRoute("/add")({
       { name: "description", content: "Record an expense in seconds: name, amount, category and payment method." },
       { property: "og:title", content: "Add Expense — RupeeFlow Expense Tracker" },
       { property: "og:description", content: "Record an expense in seconds: name, amount, category and payment method." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AddExpensePage,

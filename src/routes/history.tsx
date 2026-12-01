@@ -27,6 +27,8 @@ export const Route = createFileRoute("/history")({
       { name: "description", content: "Search, filter, edit and delete every expense you've recorded." },
       { property: "og:title", content: "Expense History — RupeeFlow Expense Tracker" },
       { property: "og:description", content: "Search, filter, edit and delete every expense you've recorded." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HistoryPage,
