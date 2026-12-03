@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import { AppShell } from "@/components/expenses/AppShell";
 import { Toaster } from "@/components/ui/sonner";
 import { ExpenseProvider } from "@/lib/expenses/store";
+import { captureInstallPrompt } from "@/lib/install-prompt";
+import { setupAppServiceWorker } from "@/lib/pwa-register";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import logoAsset from "@/assets/rupeeflow-logo.webp.asset.json";
 
@@ -88,6 +90,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#f5f8f6" },
+      { name: "application-name", content: "RupeeFlow" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "RupeeFlow" },
       { title: "RupeeFlow — Personal Expense Tracker" },
       {
         name: "description",
@@ -112,6 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "preload", href: logoAsset.url, as: "image" },
@@ -140,6 +147,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    const stopCapturingInstallPrompt = captureInstallPrompt();
+    void setupAppServiceWorker().catch(() => undefined);
+    return stopCapturingInstallPrompt;
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

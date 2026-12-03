@@ -1,5 +1,7 @@
-# RupeeFlow logo
+# RupeeFlow installable app
 
-- [x] Create and inspect the app logo.
-- [x] Add the logo to navigation, opening screen, and browser/home-screen icons.
-- [x] Verify desktop/mobile loading and save the changes.
+- [x] Add home-screen metadata and app icons.
+- [x] Add guarded offline support for the published app only.
+- [x] Add install instructions and an install button in Settings.
+- [x] Test preview safety, offline-worker generation, and the Settings experience.
+- [ ] Publish and open RupeeFlow once online to enable offline launches on a device.

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { BudgetSettingsForm } from "@/components/expenses/BudgetSettingsForm";
 import { CategoryIcon } from "@/components/expenses/CategoryIcon";
+import { InstallAppCard } from "@/components/expenses/InstallAppCard";
 import { PageHeader, SectionTitle } from "@/components/expenses/PageHeader";
 import { RemoveSampleButton } from "@/components/expenses/SampleDataBanner";
 import { ThemeSegmented } from "@/components/expenses/ThemeToggle";
@@ -32,9 +33,9 @@ export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "Settings — RupeeFlow Expense Tracker" },
-      { name: "description", content: "Appearance, currency, budgets, categories, CSV export and data management." },
+      { name: "description", content: "Install RupeeFlow, manage appearance, currency, budgets, categories, CSV export and data." },
       { property: "og:title", content: "Settings — RupeeFlow Expense Tracker" },
-      { property: "og:description", content: "Appearance, currency, budgets, categories, CSV export and data management." },
+      { property: "og:description", content: "Install RupeeFlow, manage appearance, currency, budgets, categories, CSV export and data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -117,6 +118,8 @@ function SettingsPage() {
             <SectionTitle title="Appearance" description="Auto follows your phone or computer setting" />
             <ThemeSegmented className="sm:w-80" />
           </Card>
+
+          <InstallAppCard />
 
           <Card className="p-5 sm:p-6">
             <SectionTitle title="Currency" description="Shown next to every amount" />
